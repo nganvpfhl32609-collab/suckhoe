@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công Cụ Tự Đánh Giá &amp; Cảnh Báo Sức Khỏe - Lối Sống Xanh Học Đường</title>
+  <style>
+    :root {
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --forest: #047857;
+      --forest-deep: #064e3b;
+      --mint-bg: #ecfdf5;
+      --bg-gray: #f3f4f6;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --text-light: #6b7280;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --card-shadow: 0 12px 32px -8px rgba(4, 120, 87, 0.12), 0 4px 12px -2px rgba(17, 24, 39, 0.05);
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-gray);
+      background-image:
+        radial-gradient(at 8% 10%, rgba(16, 185, 129, 0.16) 0px, transparent 48%),
+        radial-gradient(at 92% 14%, rgba(4, 120, 87, 0.14) 0px, transparent 45%),
+        radial-gradient(at 50% 95%, rgba(52, 211, 153, 0.12) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, rgba(4, 120, 87, 0.94), rgba(16, 185, 129, 0.9));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      color: #ffffff;
+      box-shadow: 0 18px 38px -12px rgba(4, 120, 87, 0.35);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-header::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .app-header h1 {
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .app-header p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 760px;
+    }
+
+    /* Main 2-column Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Glass Card */
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      padding: 26px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--forest-deep);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.16);
+    }
+
+    .card-title .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--mint-bg);
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .unit-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--mint-bg);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Gender Toggle */
+    .gender-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gender-option {
+      position: relative;
+    }
+
+    .gender-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .gender-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #e5e7eb;
+      background: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .gender-option input:checked + .gender-label {
+      border-color: var(--emerald);
+      background: var(--mint-bg);
+      color: var(--forest-deep);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+    }
+
+    .gender-option input:focus-visible + .gender-label {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    /* Number + Range Hybrid Input */
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .number-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #d1d5db;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 128px;
+      flex-shrink: 0;
+    }
+
+    .number-input-wrap:focus-within {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 40px;
+      border: none;
+      background: #f9fafb;
+      color: var(--forest);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:hover {
+      background: var(--mint-bg);
+    }
+
+    .num-input {
+      width: 60px;
+      height: 40px;
+      border: none;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: transparent;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .num-input::-webkit-outer-spin-button,
+    .num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .range-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 7px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(4, 120, 87, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .range-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(4, 120, 87, 0.35);
+      cursor: pointer;
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* Action Buttons */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), var(--forest));
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(4, 120, 87, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(4, 120, 87, 0.6);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-muted);
+      border: 1.5px solid #d1d5db;
+    }
+
+    .btn-secondary:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+      color: var(--text-main);
+    }
+
+    /* Right Column Stack */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Risk Meter */
+    .risk-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .score-display {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .score-number {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      transition: color 0.35s ease;
+    }
+
+    .score-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .risk-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.35s ease;
+    }
+
+    .status-safe {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    .status-warning {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .status-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .gauge-track {
+      width: 100%;
+      height: 20px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .gauge-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+      position: relative;
+    }
+
+    .gauge-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 2.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .gauge-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+
+    .formula-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: rgba(243, 244, 246, 0.85);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pulse-highlight {
+      animation: cardPulse 0.6s ease;
+    }
+
+    @keyframes cardPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.015); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Dynamic Science Advice */
+    .advice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .advice-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      border-left: 4px solid var(--emerald);
+      background: rgba(236, 253, 245, 0.78);
+      color: var(--forest-deep);
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .advice-item.warn {
+      border-left-color: var(--warning);
+      background: var(--warning-bg);
+      color: #78350f;
+    }
+
+    .advice-item.carbon {
+      border-left-color: #0284c7;
+      background: #f0f9ff;
+      color: #0c4a6e;
+    }
+
+    .advice-item.positive {
+      border-left-color: var(--emerald);
+      background: var(--mint-bg);
+      color: var(--forest-deep);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Green Commitments */
+    .commit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .commit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #e5e7eb;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .commit-item:hover {
+      border-color: var(--emerald);
+      background: rgba(236, 253, 245, 0.5);
+    }
+
+    .commit-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .commit-item.checked {
+      border-color: var(--emerald);
+      background: var(--mint-bg);
+      color: var(--forest-deep);
+      font-weight: 600;
+    }
+
+    .commit-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 10px 24px -8px rgba(4, 120, 87, 0.45);
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .commit-banner.show {
+      display: block;
+    }
+
+    /* Knowledge Base Section (Yêu cầu A & B) */
+    .knowledge-section {
+      margin-top: 28px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #d1d5db;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
+      box-shadow: 0 6px 16px -4px rgba(4, 120, 87, 0.4);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .fact-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fact-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--mint-bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .fact-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.35;
+    }
+
+    .fact-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--forest);
+      color: #ffffff;
+      text-align: left;
+      padding: 13px 16px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-top: 1px solid #e5e7eb;
+      vertical-align: top;
+      color: var(--text-muted);
+    }
+
+    td:first-child {
+      font-weight: 700;
+      color: var(--forest-deep);
+      width: 22%;
+      background: #f9fafb;
+    }
+
+    /* Mandatory Footer */
+    .app-footer {
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-left: 5px solid var(--forest);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      box-shadow: 0 6px 20px -6px rgba(4, 120, 87, 0.12);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 14px 10px 28px;
+      }
+      .app-header {
+        padding: 20px 18px;
+      }
+      .card {
+        padding: 18px;
+      }
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
+      .input-row {
+        flex-wrap: wrap;
+      }
+      .number-input-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .num-input {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-badge">🌿 Sức Khỏe &amp; Lối Sống Xanh Học Đường</div>
+      <h1>Công Cụ Tự Đánh Giá &amp; Cảnh Báo Sức Khỏe - Lối Sống Xanh Học Đường</h1>
+      <p>Đo lường nhanh mức độ rủi ro sức khỏe và dấu chân môi trường từ thói quen hàng ngày của bạn, đồng thời khám phá giải pháp dựa trên bằng chứng khoa học quốc tế.</p>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="main-grid">
+      <!-- Left Column: Inputs -->
+      <section class="card" aria-label="Bảng nhập liệu thói quen hàng ngày">
+        <div class="card-title">
+          <span class="icon-box">📝</span>
+          <span>Thông Số Thói Quen Hàng Ngày</span>
+        </div>
+
+        <form id="habitForm" onsubmit="return false;">
+          <!-- 1. Giới tính -->
+          <div class="form-group">
+            <label class="form-label">1. Giới tính <span class="unit-badge">Cá nhân hóa vận động</span></label>
+            <div class="gender-group">
+              <div class="gender-option">
+                <input type="radio" id="genderFemale" name="gender" value="Nữ" checked />
+                <label class="gender-label" for="genderFemale">👩 Nữ</label>
+              </div>
+              <div class="gender-option">
+                <input type="radio" id="genderMale" name="gender" value="Nam" />
+                <label class="gender-label" for="genderMale">👨 Nam</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Trà sữa / nước ngọt -->
+          <div class="form-group">
+            <label class="form-label" for="traSuaInput">
+              <span>2. Số ly trà sữa / nước ngọt</span>
+              <span class="unit-badge">ly / tuần</span>
+            </label>
+            <div class="input-row">
+              <div class="number-input-wrap">
+                <button type="button" class="step-btn" data-target="traSuaInput" data-step="-1" aria-label="Giảm số ly trà sữa">−</button>
+                <input type="number" id="traSuaInput" class="num-input" min="0" max="30" step="1" value="0" />
+                <button type="button" class="step-btn" data-target="traSuaInput" data-step="1" aria-label="Tăng số ly trà sữa">+</button>
+              </div>
+              <input type="range" id="traSuaRange" class="range-slider" min="0" max="21" step="1" value="0" aria-label="Thanh trượt số ly trà sữa" />
+            </div>
+            <p class="hint-text">Mặc định: 0 ly/tuần (mỗi ly cộng 8 điểm rủi ro).</p>
+          </div>
+
+          <!-- 3. Screen Time -->
+          <div class="form-group">
+            <label class="form-label" for="screenTimeInput">
+              <span>3. Thời gian nhìn màn hình giải trí</span>
+              <span class="unit-badge">giờ / ngày</span>
+            </label>
+            <div class="input-row">
+              <div class="number-input-wrap">
+                <button type="button" class="step-btn" data-target="screenTimeInput" data-step="-0.5" aria-label="Giảm thời gian màn hình">−</button>
+                <input type="number" id="screenTimeInput" class="num-input" min="0" max="24" step="0.5" value="2" />
+                <button type="button" class="step-btn" data-target="screenTimeInput" data-step="0.5" aria-label="Tăng thời gian màn hình">+</button>
+              </div>
+              <input type="range" id="screenTimeRange" class="range-slider" min="0" max="12" step="0.5" value="2" aria-label="Thanh trượt thời gian màn hình" />
+            </div>
+            <p class="hint-text">Mặc định: 2 giờ/ngày (không tính giờ học trực tuyến bắt buộc).</p>
+          </div>
+
+          <!-- 4. Vận động / tiếp xúc thiên nhiên -->
+          <div class="form-group">
+            <label class="form-label" for="natureTimeInput">
+              <span>4. Thời gian vận động / tiếp xúc thiên nhiên</span>
+              <span class="unit-badge">phút / ngày</span>
+            </label>
+            <div class="input-row">
+              <div class="number-input-wrap">
+                <button type="button" class="step-btn" data-target="natureTimeInput" data-step="-5" aria-label="Giảm thời gian thiên nhiên">−</button>
+                <input type="number" id="natureTimeInput" class="num-input" min="0" max="300" step="5" value="20" />
+                <button type="button" class="step-btn" data-target="natureTimeInput" data-step="5" aria-label="Tăng thời gian thiên nhiên">+</button>
+              </div>
+              <input type="range" id="natureTimeRange" class="range-slider" min="0" max="120" step="5" value="20" aria-label="Thanh trượt thời gian thiên nhiên" />
+            </div>
+            <p class="hint-text">Mặc định: 20 phút/ngày (giúp giảm điểm rủi ro).</p>
+          </div>
+
+          <!-- 5. Chai nhựa / ly nhựa -->
+          <div class="form-group">
+            <label class="form-label" for="plasticInput">
+              <span>5. Số chai nhựa / ly nhựa dùng 1 lần</span>
+              <span class="unit-badge">chai / ngày</span>
+            </label>
+            <div class="input-row">
+              <div class="number-input-wrap">
+                <button type="button" class="step-btn" data-target="plasticInput" data-step="-1" aria-label="Giảm số chai nhựa">−</button>
+                <input type="number" id="plasticInput" class="num-input" min="0" max="20" step="1" value="2" />
+                <button type="button" class="step-btn" data-target="plasticInput" data-step="1" aria-label="Tăng số chai nhựa">+</button>
+              </div>
+              <input type="range" id="plasticRange" class="range-slider" min="0" max="15" step="1" value="2" aria-label="Thanh trượt số chai nhựa" />
+            </div>
+            <p class="hint-text">Mặc định: 2 chai/ngày (tính cả ly nhựa mang đi).</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="evaluateBtn" class="btn btn-primary">⚡ Đánh Giá Ngay</button>
+            <button type="button" id="resetBtn" class="btn btn-secondary">🔄 Chơi Lại / Đánh Giá Mới</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Results, Advice, Commitments -->
+      <div class="right-stack" id="resultsPanel">
+        <!-- Risk Gauge Card -->
+        <section class="card" id="gaugeCard" aria-label="Kết quả đo lường rủi ro">
+          <div class="card-title">
+            <span class="icon-box">📊</span>
+            <span>Thước Đo Rủi Ro Sức Khỏe &amp; Môi Trường</span>
+          </div>
+
+          <div class="risk-header">
+            <div class="score-display">
+              <span id="riskScoreText" class="score-number">28%</span>
+              <span id="riskScoreSub" class="score-sub">/ 100% rủi ro</span>
+            </div>
+            <span id="riskBadge" class="risk-status-pill status-safe">🟢 An Toàn - Lối sống lành mạnh</span>
+          </div>
+
+          <div class="gauge-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" id="gaugeProgress">
+            <div id="gaugeFill" class="gauge-fill"></div>
+          </div>
+
+          <div class="gauge-scale">
+            <span>0% An toàn</span>
+            <span>35%</span>
+            <span>65% Cảnh báo</span>
+            <span>100% Rủi ro cao</span>
+          </div>
+
+          <div class="formula-note">
+            <span id="formulaBreakdown">Điểm công thức: 28% (Đã giới hạn 0–100%)</span>
+            <span id="commitmentBonusTag" style="display: none; font-weight: 700; color: #047857;">Đã giảm 15% nhờ Cam kết Xanh</span>
+          </div>
+        </section>
+
+        <!-- Dynamic Science-Backed Advice Card -->
+        <section class="card" aria-label="Lời khuyên khoa học động">
+          <div class="card-title">
+            <span class="icon-box">🔬</span>
+            <span>Lời Khuyên Khoa Học Dành Riêng Cho Bạn</span>
+          </div>
+          <div id="adviceContainer" class="advice-list"></div>
+        </section>
+
+        <!-- Green Commitments Card -->
+        <section class="card" aria-label="Cam kết hành động xanh hôm nay">
+          <div class="card-title">
+            <span class="icon-box">🌱</span>
+            <span>Cam Kết Hành Động Xanh Hôm Nay</span>
+          </div>
+          <div class="commit-list" id="commitList">
+            <label class="commit-item">
+              <input type="checkbox" class="commit-check" />
+              <span>Mang bình nước cá nhân đi học</span>
+            </label>
+            <label class="commit-item">
+              <input type="checkbox" class="commit-check" />
+              <span>Ra sân trường/vườn trường dạo chơi 15 phút giờ ra chơi</span>
+            </label>
+            <label class="commit-item">
+              <input type="checkbox" class="commit-check" />
+              <span>Học bài gần cửa sổ đón ánh sáng tự nhiên</span>
+            </label>
+            <label class="commit-item">
+              <input type="checkbox" class="commit-check" />
+              <span>Tắt điện thoại trước khi ngủ 45 phút</span>
+            </label>
+          </div>
+          <div id="commitBanner" class="commit-banner">
+            🎉 Chúc mừng bạn đã giảm thêm 15% rủi ro sức khỏe nhờ cam kết sống xanh!
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Knowledge Base Section (Yêu cầu A & B) -->
+    <section class="card knowledge-section" aria-label="Dữ liệu khoa học và thực trạng">
+      <div class="card-title">
+        <span class="icon-box">📚</span>
+        <span>Cơ Sở Dữ Liệu Khoa Học Quốc Tế &amp; Thực Trạng Thực Tế</span>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="factsTab" role="tab" aria-selected="true">💡 05 Sự Thật Ấn Tượng</button>
+        <button type="button" class="tab-btn" data-tab="compareTab" role="tab" aria-selected="false">📋 Bảng Đối Chiếu Khoa Học &amp; Thực Trạng</button>
+      </div>
+
+      <div id="factsTab" class="tab-panel active" role="tabpanel">
+        <div class="facts-grid">
+          <article class="fact-card">
+            <span class="fact-tag">Bikomeye et al. (2021) &amp; Ly &amp; Vella-Brodrick (2024)</span>
+            <h3>1. Sân trường phủ xanh giúp nữ sinh tăng vận động gấp 2 lần nam sinh</h3>
+            <p>Khi chuyển đổi sân bê tông sang sân chơi phủ xanh, mức độ vận động từ vừa đến mạnh (MVPA) ở nữ sinh tăng <strong>12.2%</strong> so với <strong>6.2%</strong> ở nam sinh, nhờ không gian thiên nhiên mở thúc đẩy hoạt động tự do sáng tạo thay vì chỉ phục vụ thể thao đối kháng.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-tag">Browning &amp; Rigolon (2019) — Nghiên cứu dọc 30 năm</span>
+            <h3>2. Tiếp xúc thiên nhiên thời thơ ấu tăng 28.000 USD thu nhập trọn đời</h3>
+            <p>Trẻ em lớn lên tại khu vực có tỷ lệ cây xanh bao phủ cao nhất đạt thu nhập tích lũy trọn đời trung bình cao hơn <strong>28.000 USD</strong> so với nhóm sống ở nơi ít cây xanh (sau khi kiểm soát các biến số kinh tế - xã hội).</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-tag">Dettweiler et al. (2017) &amp; Zhang et al. (2020)</span>
+            <h3>3. Cửa sổ cây xanh &amp; giờ học ngoài trời hạ Cortisol tức thì</h3>
+            <p>Học tập trong không gian có cửa sổ nhìn ra thiên nhiên giúp phục hồi nhanh sau căng thẳng tâm lý; các giờ học ngoài trời trong vườn trường giảm đáng kể hormone cortisol và nhịp tim suốt ngày học.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-tag">Sterrett et al. (2026) — Dữ liệu ED-GRS</span>
+            <h3>4. Khoảng trống bất bình đẳng trong tiếp cận không gian xanh</h3>
+            <p>Dù trẻ em yếu thế hưởng lợi lớn nhất từ thiên nhiên, có đến <strong>61%</strong> trường Green Ribbon (ED-GRS) tại Mỹ phục vụ đa số học sinh da trắng và dưới 50% trường phục vụ từ 40% học sinh nghèo trở lên.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-tag">Zhang et al. &amp; Tổng hợp học đường</span>
+            <h3>5. Screen Time triệt tiêu vận động &amp; tăng rủi ro tâm thần</h3>
+            <p>Gia tăng thời gian sử dụng thiết bị điện tử giải trí liên quan trực tiếp đến sự sụt giảm vận động thể chất, làm suy yếu khả năng phục hồi chú ý và gia tăng rủi ro sức khỏe tâm thần ở học sinh.</p>
+          </article>
+        </div>
+      </div>
+
+      <div id="compareTab" class="tab-panel" role="tabpanel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Khía cạnh đối chiếu</th>
+                <th>Kết luận từ nghiên cứu khoa học quốc tế</th>
+                <th>Thực trạng &amp; Triển khai thực tế</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sức khỏe tâm thần &amp; Giảm căng thẳng</td>
+                <td>Tiếp xúc không gian xanh giúp hạ huyết áp, giảm hormone cortisol, giảm lo âu/trầm cảm và phục hồi khả năng tập trung chú ý (ART) sau giờ học.</td>
+                <td>Các trường xanh tăng ánh sáng tự nhiên, học ngoài trời và vườn trường. Tuy nhiên chương trình ED-GRS tại Mỹ bị tạm dừng từ năm 2025 theo văn bản của OMB.</td>
+              </tr>
+              <tr>
+                <td>Hoạt động thể chất &amp; Bình đẳng giới</td>
+                <td>Sân trường xanh kích thích vận động MVPA và thu hẹp khoảng cách giới: nữ sinh tăng vận động 12.2% (gấp đôi nam sinh 6.2%).</td>
+                <td>Cấp tiểu học chiếm đa số trong danh hiệu trường xanh (649/769 đơn vị), trong khi cấp THPT triển khai còn hạn chế (chỉ 97 đơn vị).</td>
+              </tr>
+              <tr>
+                <td>Công bằng xã hội &amp; Tiếp cận</td>
+                <td>Không gian xanh mang lại giá trị đặc biệt cao cho trẻ em đô thị thu nhập thấp — nơi thiếu hụt môi trường tự nhiên an toàn.</td>
+                <td>61% trường Green Ribbon phục vụ đa số học sinh da trắng; phân hóa mạnh theo địa phương (California có 63 trường, Texas và Alaska chưa có trường nào).</td>
+              </tr>
+              <tr>
+                <td>Tương tác xã hội &amp; Hành vi học đường</td>
+                <td>Giảm rõ rệt xung đột thể chất và lời nói; thúc đẩy tương tác tích cực, hỗ trợ đồng lứa và gắn kết bạn bè.</td>
+                <td>Triển khai nhờ "Green Team" (Đội Xanh) kết nối ban giám hiệu, giáo viên, học sinh và phụ huynh cùng làm vườn, tái chế, ủ phân compost.</td>
+              </tr>
+              <tr>
+                <td>Tích hợp giáo dục &amp; Công nghệ hỗ trợ</td>
+                <td>Môi trường tự nhiên bảo tồn tài nguyên chú ý, hỗ trợ học sinh tự điều chỉnh cảm xúc và nhận thức.</td>
+                <td>Học trải nghiệm STEM, mở rộng Eco-Schools ở 100+ quốc gia (Kenya tập huấn 100.000 giáo viên) và ứng dụng AI quy hoạch sân vườn sinh thái.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mandatory Footer -->
+    <footer class="app-footer">
+      📌 <strong>Lưu ý thực tế:</strong> Dữ liệu từ Sterrett et al. (2026) cho thấy 61% trường Green Ribbon tại Mỹ chủ yếu phục vụ học sinh da trắng. Việc bạn chủ động thực hành sống xanh hôm nay chính là góp phần thu hẹp khoảng cách bất bình đẳng môi trường!
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULTS = {
+        gender: "Nữ",
+        traSua: 0,
+        screenTime: 2,
+        natureTime: 20,
+        plastic: 2
+      };
+
+      const traSuaInput = document.getElementById("traSuaInput");
+      const traSuaRange = document.getElementById("traSuaRange");
+      const screenTimeInput = document.getElementById("screenTimeInput");
+      const screenTimeRange = document.getElementById("screenTimeRange");
+      const natureTimeInput = document.getElementById("natureTimeInput");
+      const natureTimeRange = document.getElementById("natureTimeRange");
+      const plasticInput = document.getElementById("plasticInput");
+      const plasticRange = document.getElementById("plasticRange");
+
+      const evaluateBtn = document.getElementById("evaluateBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const resultsPanel = document.getElementById("resultsPanel");
+      const gaugeCard = document.getElementById("gaugeCard");
+
+      const riskScoreText = document.getElementById("riskScoreText");
+      const riskBadge = document.getElementById("riskBadge");
+      const gaugeFill = document.getElementById("gaugeFill");
+      const gaugeProgress = document.getElementById("gaugeProgress");
+      const formulaBreakdown = document.getElementById("formulaBreakdown");
+      const commitmentBonusTag = document.getElementById("commitmentBonusTag");
+      const adviceContainer = document.getElementById("adviceContainer");
+
+      const commitChecks = Array.from(document.querySelectorAll(".commit-check"));
+      const commitBanner = document.getElementById("commitBanner");
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function getSelectedGender() {
+        const checked = document.querySelector('input[name="gender"]:checked');
+        return checked ? checked.value : "Nữ";
+      }
+
+      function parseNum(el, fallback) {
+        const n = parseFloat(el.value);
+        return Number.isFinite(n) && n >= 0 ? n : fallback;
+      }
+
+      function syncPair(inputEl, rangeEl) {
+        inputEl.addEventListener("input", () => {
+          const val = parseNum(inputEl, 0);
+          const maxRange = parseFloat(rangeEl.max);
+          rangeEl.value = Math.min(val, maxRange);
+          updateDashboard();
+        });
+
+        inputEl.addEventListener("blur", () => {
+          const min = parseFloat(inputEl.min) || 0;
+          const max = parseFloat(inputEl.max) || 999;
+          const val = clamp(parseNum(inputEl, min), min, max);
+          inputEl.value = val;
+          rangeEl.value = Math.min(val, parseFloat(rangeEl.max));
+          updateDashboard();
+        });
+
+        rangeEl.addEventListener("input", () => {
+          inputEl.value = rangeEl.value;
+          updateDashboard();
+        });
+      }
+
+      syncPair(traSuaInput, traSuaRange);
+      syncPair(screenTimeInput, screenTimeRange);
+      syncPair(natureTimeInput, natureTimeRange);
+      syncPair(plasticInput, plasticRange);
+
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.target);
+          const step = parseFloat(btn.dataset.step);
+          const min = parseFloat(target.min) || 0;
+          const max = parseFloat(target.max) || 999;
+          const current = parseNum(target, 0);
+          const next = clamp(Math.round((current + step) * 10) / 10, min, max);
+          target.value = next;
+          target.dispatchEvent(new Event("input"));
+        });
+      });
+
+      document.querySelectorAll('input[name="gender"]').forEach((radio) => {
+        radio.addEventListener("change", updateDashboard);
+      });
+
+      commitChecks.forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+          const label = checkbox.closest(".commit-item");
+          if (label) {
+            label.classList.toggle("checked", checkbox.checked);
+          }
+          updateDashboard();
+        });
+      });
+
+      function updateDashboard() {
+        const gender = getSelectedGender();
+        const traSua = parseNum(traSuaInput, 0);
+        const screenTime = parseNum(screenTimeInput, 0);
+        const thienNhien = parseNum(natureTimeInput, 0);
+        const chaiNhua = parseNum(plasticInput, 0);
+
+        // Exact formula: RiskScore = (ScreenTime * 12) + (TraSua * 8) + (ChaiNhua * 6) - (ThienNhien * 0.4)
+        const rawScore = (screenTime * 12) + (traSua * 8) + (chaiNhua * 6) - (thienNhien * 0.4);
+        const baseScore = Math.round(clamp(rawScore, 0, 100));
+
+        const checkedCount = commitChecks.filter((c) => c.checked).length;
+        const hasCommitBonus = checkedCount >= 2;
+        const effectiveScore = hasCommitBonus ? Math.max(0, baseScore - 15) : baseScore;
+
+        // Update Risk Gauge
+        riskScoreText.textContent = effectiveScore + "%";
+        gaugeFill.style.width = effectiveScore + "%";
+        gaugeProgress.setAttribute("aria-valuenow", String(effectiveScore));
+
+        if (effectiveScore <= 35) {
+          riskScoreText.style.color = "#047857";
+          gaugeFill.style.background = "linear-gradient(90deg, #34d399, #10b981)";
+          riskBadge.className = "risk-status-pill status-safe";
+          riskBadge.textContent = "🟢 An Toàn - Lối sống lành mạnh";
+        } else if (effectiveScore <= 65) {
+          riskScoreText.style.color = "#d97706";
+          gaugeFill.style.background = "linear-gradient(90deg, #fbbf24, #f59e0b)";
+          riskBadge.className = "risk-status-pill status-warning";
+          riskBadge.textContent = "🟡 Cảnh Báo - Cần cân bằng lại";
+        } else {
+          riskScoreText.style.color = "#dc2626";
+          gaugeFill.style.background = "linear-gradient(90deg, #f87171, #ef4444)";
+          riskBadge.className = "risk-status-pill status-danger";
+          riskBadge.textContent = "🔴 Rủi Ro Cao - Cần thay đổi ngay!";
+        }
+
+        formulaBreakdown.textContent = hasCommitBonus
+          ? `Điểm công thức gốc: ${baseScore}% → Sau cam kết (-15%): ${effectiveScore}%`
+          : `Điểm công thức: ${baseScore}% (Giới hạn 0%–100%)`;
+
+        commitmentBonusTag.style.display = hasCommitBonus ? "inline" : "none";
+        commitBanner.classList.toggle("show", hasCommitBonus);
+
+        // Dynamic Science-Backed Advice
+        const adviceItems = [];
+
+        if (screenTime > 3 || thienNhien < 30) {
+          adviceItems.push({
+            type: "warn",
+            text: "⚠️ Cảnh báo kiệt sức chú ý & Tăng Stress! Nghiên cứu của Dettweiler et al. (2017) & Zhang et al. (2020) chứng minh: Học tập hoặc nghỉ ngơi gần cửa sổ có cây xanh giúp giảm hormone cortisol (căng thẳng) và hạ huyết áp ngay lập tức."
+          });
+        }
+
+        if (gender === "Nữ" && thienNhien < 30) {
+          adviceItems.push({
+            type: "positive",
+            text: "🌱 Gợi ý dành riêng cho nữ sinh: Nghiên cứu thực nghiệm từ Bikomeye et al. (2021) & Ly & Vella-Brodrick (2024) chỉ ra rằng việc phủ xanh sân trường giúp nữ sinh tăng mức độ vận động thể chất lên tới 12.2% (gấp 2 lần nam sinh 6.2%), nhờ tạo ra không gian chơi tự do sáng tạo."
+          });
+        }
+
+        if (chaiNhua >= 3 || traSua >= 3) {
+          adviceItems.push({
+            type: "carbon",
+            text: "🌍 Lời khuyên Dấu chân Carbon: Nghiên cứu dọc 30 năm của Browning & Rigolon (2019) cho thấy trẻ em lớn lên trong môi trường phủ xanh có thu nhập tích lũy trọn đời cao hơn 28.000 USD. Hãy giảm rác thải nhựa để bảo vệ không gian sống xanh!"
+          });
+        }
+
+        if (adviceItems.length === 0) {
+          adviceItems.push({
+            type: "positive",
+            text: "✨ Duy trì phong độ tuyệt vời! Thời gian màn hình, mức vận động thiên nhiên và thói quen tiêu dùng của bạn đang ở ngưỡng cân bằng lành mạnh. Tiếp tục duy trì không gian xanh quanh góc học tập nhé!"
+          });
+        }
+
+        adviceContainer.innerHTML = "";
+        adviceItems.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = `advice-item ${item.type}`;
+          div.textContent = item.text;
+          adviceContainer.appendChild(div);
+        });
+      }
+
+      evaluateBtn.addEventListener("click", () => {
+        updateDashboard();
+        gaugeCard.classList.remove("pulse-highlight");
+        void gaugeCard.offsetWidth;
+        gaugeCard.classList.add("pulse-highlight");
+        resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        document.getElementById("genderFemale").checked = true;
+        traSuaInput.value = DEFAULTS.traSua;
+        traSuaRange.value = DEFAULTS.traSua;
+        screenTimeInput.value = DEFAULTS.screenTime;
+        screenTimeRange.value = DEFAULTS.screenTime;
+        natureTimeInput.value = DEFAULTS.natureTime;
+        natureTimeRange.value = DEFAULTS.natureTime;
+        plasticInput.value = DEFAULTS.plastic;
+        plasticRange.value = DEFAULTS.plastic;
+
+        commitChecks.forEach((checkbox) => {
+          checkbox.checked = false;
+          const label = checkbox.closest(".commit-item");
+          if (label) label.classList.remove("checked");
+        });
+
+        updateDashboard();
+      });
+
+      // Knowledge Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          const targetPanel = document.getElementById(btn.dataset.tab);
+          if (targetPanel) targetPanel.classList.add("active");
+        });
+      });
+
+      // Initialize on load
+      updateDashboard();
+    })();
+  </script>
+</body>
+</html>
